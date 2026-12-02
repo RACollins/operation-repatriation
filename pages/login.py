@@ -16,8 +16,7 @@ def check_credentials(username: str, password: str) -> bool:
 
 
 def show_login():
-    _left_margin, main_content, _right_margin = st.columns([1, 1, 1])
-    with main_content, st.form("login_form"):
+    with st.form("login_form"):
         # TODO: Add logo
         # st.image("data/assets/logo.png")
         username = st.text_input("Username").strip()
@@ -28,15 +27,25 @@ def show_login():
         if check_credentials(username, password):
             st.session_state.logged_in = True
             st.session_state.username = username
+
+            # Purely cosmetic
+            with st.spinner("Logging in...", show_time=False):
+                time.sleep(2)
+            st.success("Logged in successfully")
+            time.sleep(1)
             st.rerun()
         else:
             st.error("Invalid username or password.")
+            time.sleep(1)
+            st.rerun()
 
 
 def main():
+    _left_margin, main_content, _right_margin = st.columns([1, 1, 1])
     if not st.session_state.logged_in:
-        show_login()
-        st.stop()
+        with main_content:
+            show_login()
+            st.stop()
 
     """ _left_margin, main_content, _right_margin = st.columns([1, 1, 1])
     with main_content:
