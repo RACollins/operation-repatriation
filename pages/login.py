@@ -47,15 +47,6 @@ def main():
             show_login()
             st.stop()
 
-    """ _left_margin, main_content, _right_margin = st.columns([1, 1, 1])
-    with main_content:
-        # st.image("data/assets/logo.png")  # TODO: Add logo
-        st.write(f"Logged in as **{st.session_state.username}**")
-        if st.button("Log out"):
-            st.session_state.logged_in = False
-            st.session_state.username = ""
-            st.rerun() """
-
 
 if __name__ == "__main__":
     main()
